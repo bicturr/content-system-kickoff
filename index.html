@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Content System 2027 · Kickoff · Koko</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Oswald:wght@500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens copiados do Koko Design System v1 (koko.css, 14/10/2026) */
+:root{
+  --papel:#efeae0;--papel-b:#e6dfd0;--tinta:#0a0907;--tinta-2:rgba(10,9,7,.86);--tinta-3:rgba(10,9,7,.68);--tinta-4:rgba(10,9,7,.5);
+  --opaca:#fffdf8;--borda:rgba(16,15,12,.16);--borda-leve:rgba(16,15,12,.09);--brilho:inset 0 1px 0 rgba(255,255,255,.65);
+  --sombra-card:0 6px 18px -10px rgba(60,50,20,.2);--amarelo:#f2c541;--amarelo-halo:rgba(242,197,65,.22);--dourado-txt:#7f5c00;
+  --kongo:#0d8b6e;--kala:#f2c541;--kora:#6e45c4;--erro:#c43d2e;
+  --inv-fundo:#0a0907;--inv-tinta:#fff;--inv-tinta-2:rgba(255,255,255,.72);
+  --r1:8px;--r2:12px;--r3:16px;--r4:24px;--rf:999px;
+  --ui:'Inter',system-ui,-apple-system,sans-serif;--titulo:'Oswald','Arial Narrow',sans-serif;--mono:'JetBrains Mono',Menlo,monospace;--serif:'Playfair Display','Times New Roman',serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 16px/1.55 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgba(16,15,12,.13) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(180deg,transparent 40%,#000 100%);-webkit-mask-image:linear-gradient(180deg,transparent 40%,#000 100%);opacity:.6}
+
+/* topo */
+.topo{position:sticky;top:12px;z-index:30;max-width:1200px;width:calc(100% - 32px);margin:12px auto 0;height:56px;display:flex;align-items:center;gap:12px;padding:0 10px 0 18px;border-radius:var(--rf);background:rgba(255,253,248,.74);backdrop-filter:blur(50px) saturate(180%);-webkit-backdrop-filter:blur(50px) saturate(180%);box-shadow:var(--brilho),0 0 0 1px var(--borda-leve),var(--sombra-card)}
+.logo{height:22px;width:auto;flex:none;color:var(--tinta)}
+.fio{width:1px;height:22px;background:rgba(16,15,12,.3);flex:none}
+.nome{font:600 15px/1 var(--titulo);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.pos{font:500 12px/1 var(--mono);color:var(--tinta-3);white-space:nowrap}
+.status{width:8px;height:8px;border-radius:50%;background:var(--tinta-4);flex:none}
+.status.on{background:var(--kongo);box-shadow:0 0 0 4px rgba(13,139,110,.15)}
+
+/* tela */
+main{max-width:1200px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px,env(safe-area-inset-left)) 140px}
+.tela{animation:entra .35s ease both}
+.tela:not(.ativa){display:none!important}
+.capa,.fim{grid-template-columns:minmax(0,1fr)}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.tela{animation:none}}
+
+.rotulo{font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dourado-txt);margin:0 0 14px}
+h1,.h1{margin:0;font:700 clamp(40px,8vw,96px)/.98 var(--titulo);letter-spacing:.005em;text-transform:uppercase}
+h2,.h2{margin:0;font:700 clamp(30px,5vw,56px)/1 var(--titulo);letter-spacing:.01em;text-transform:uppercase}
+.grifo{padding:0 .05em;background:linear-gradient(transparent 56%,var(--amarelo) 56%,var(--amarelo) 94%,transparent 94%) no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.abertura{margin:22px 0 0;max-width:40ch;font:400 clamp(19px,2.2vw,24px)/1.45 var(--serif);color:var(--tinta-2)}
+.frase{margin:0;font:500 clamp(24px,3.4vw,40px)/1.22 var(--serif);letter-spacing:-.01em}
+.texto{margin:0;font:400 17px/1.6 var(--ui);color:var(--tinta-2);max-width:62ch}
+.apoio{margin:0;font:400 14px/1.5 var(--ui);color:var(--tinta-3)}
+.cab{display:flex;flex-direction:column;gap:6px;margin-bottom:clamp(24px,4vw,40px)}
+
+/* capa */
+.capa{min-height:calc(100svh - 260px);display:grid;align-content:center;gap:0}
+.capa .data{display:inline-flex;gap:10px;align-items:center;margin-top:34px;font:500 13px/1 var(--mono);color:var(--tinta-3)}
+.capa .data b{background:var(--inv-fundo);color:var(--inv-tinta);padding:7px 12px;border-radius:var(--rf);font-weight:600}
+
+/* caixas */
+.grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.caixa{background:var(--opaca);border-radius:var(--r3);padding:22px;box-shadow:var(--brilho),0 0 0 1px var(--borda-leve),var(--sombra-card)}
+.caixa .n{font:500 12px/1 var(--mono);color:var(--tinta-4);margin-bottom:18px;display:block}
+.caixa h3{margin:0 0 8px;font:600 22px/1.1 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
+.caixa p{margin:0;font:400 15px/1.5 var(--ui);color:var(--tinta-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font:600 11px/1 var(--mono);letter-spacing:.04em;padding:6px 9px;border-radius:var(--rf);background:var(--amarelo-halo);color:var(--tinta)}
+.inv{background:var(--inv-fundo);color:var(--inv-tinta)}
+.inv p{color:var(--inv-tinta-2)}
+
+/* cronograma */
+.linha{position:relative;display:grid;gap:0}
+.marco{display:grid;grid-template-columns:minmax(112px,150px) 28px 1fr;align-items:start;gap:0 14px;padding:0 0 22px}
+.marco .quando{font:600 15px/1.3 var(--mono);text-align:right;padding-top:2px;white-space:nowrap}
+.marco .ponto{position:relative;height:100%}
+.marco .ponto::before{content:'';position:absolute;left:13px;top:0;bottom:-22px;width:2px;background:var(--tinta)}
+.marco:last-child .ponto::before{display:none}
+.marco .ponto::after{content:'';position:absolute;left:6px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--papel);border:2px solid var(--tinta)}
+.marco.chave .ponto::after{background:var(--amarelo);width:22px;height:22px;left:3px;top:0}
+.marco.pausa .quando,.marco.pausa .o{color:var(--tinta-4)}
+.marco.pausa .ponto::before{background:repeating-linear-gradient(var(--tinta-4) 0 4px,transparent 4px 8px)}
+.marco.pausa .ponto::after{border-color:var(--tinta-4);border-style:dashed}
+.marco .o b{display:block;font:600 19px/1.2 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
+.marco .o span{font:400 15px/1.45 var(--ui);color:var(--tinta-3)}
+.marco.chave .o b{font-size:24px}
+
+/* pergunta */
+.fatos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:0 0 clamp(28px,5vw,48px)}
+.fato{border-top:2px solid var(--tinta);padding-top:14px;font:400 17px/1.5 var(--ui);color:var(--tinta-2)}
+.fato b{display:block;font:600 12px/1 var(--mono);color:var(--tinta-4);margin-bottom:8px}
+
+/* rodadas */
+.rodada-cab{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:var(--rf);font:600 12px/1 var(--mono);letter-spacing:.04em;background:var(--opaca);box-shadow:inset 0 0 0 1px var(--borda)}
+.pill.aberta{background:var(--kongo);color:#fff;box-shadow:none}
+.pill.revelada{background:var(--inv-fundo);color:#fff;box-shadow:none}
+.pill .d{width:7px;height:7px;border-radius:50%;background:currentColor}
+.relogio{font:600 15px/1 var(--mono);padding:8px 12px;border-radius:var(--rf);background:var(--amarelo);white-space:nowrap}
+.relogio.fim{background:var(--erro);color:#fff}
+.enunciado{margin:0 0 26px;font:500 clamp(24px,3.2vw,38px)/1.22 var(--serif);letter-spacing:-.01em;max-width:30ch}
+.form{background:var(--opaca);border-radius:var(--r4);padding:clamp(18px,3vw,28px);box-shadow:var(--brilho),0 0 0 1px var(--borda-leve),var(--sombra-card);display:grid;gap:16px;max-width:860px}
+label.l{font:600 13px/1.3 var(--ui);color:var(--tinta-2);display:block;margin-bottom:6px}
+textarea,input[type=text]{width:100%;font:400 16px/1.5 var(--ui);color:var(--tinta);background:var(--papel);border:1px solid var(--borda);border-radius:var(--r2);padding:12px 14px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--amarelo);outline-offset:1px;border-color:var(--tinta)}
+.conta{font:500 12px/1 var(--mono);color:var(--tinta-4);text-align:right;margin-top:4px}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--rf);border:1px solid transparent;background:var(--inv-fundo);color:#fff;font:600 14px/1 var(--ui);cursor:pointer;transition:opacity .09s}
+.botao:hover{opacity:.86}
+.botao:disabled{opacity:.35;cursor:not-allowed}
+.botao.b2{background:var(--opaca);color:var(--tinta);border-color:var(--borda);box-shadow:var(--brilho)}
+.botao.am{background:var(--amarelo);color:var(--tinta)}
+.botao.p{height:34px;padding:0 13px;font-size:12.5px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.aviso{font:500 14px/1.4 var(--ui);color:var(--kongo)}
+.aviso.err{color:var(--erro)}
+.espera{display:flex;align-items:center;gap:14px;padding:22px;border-radius:var(--r3);background:var(--opaca);box-shadow:inset 0 0 0 1px var(--borda-leve);max-width:860px;color:var(--tinta-3)}
+
+/* 10 pontos */
+.pontos{display:grid;gap:12px}
+.eixo{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r2);background:var(--papel)}
+.eixo b{display:flex;align-items:center;gap:10px;font:600 16px/1.2 var(--ui)}
+.eixo small{display:block;font:400 13px/1.3 var(--ui);color:var(--tinta-3);margin-top:3px;padding-left:22px}
+.cor{width:12px;height:12px;border-radius:4px;flex:none}
+.passo{display:flex;align-items:center;gap:6px}
+.passo button{width:44px;height:44px;border-radius:50%;border:1px solid var(--borda);background:var(--opaca);font:600 20px/1 var(--ui);cursor:pointer;color:var(--tinta)}
+.passo button:disabled{opacity:.3;cursor:not-allowed}
+.passo output{width:38px;text-align:center;font:700 26px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.saldo{font:600 13px/1 var(--mono)}
+.trio{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.trio textarea{min-height:118px}
+
+/* revelação */
+.cartoes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cartao{background:var(--opaca);border-radius:var(--r3);padding:22px 22px 24px;box-shadow:var(--brilho),0 0 0 1px var(--borda-leve),var(--sombra-card);font:500 21px/1.32 var(--serif);animation:entra .4s ease both}
+.cartao::before{content:'“';display:block;font:700 42px/.6 var(--serif);color:var(--amarelo);margin-bottom:6px}
+.media{background:var(--inv-fundo);color:#fff;border-radius:var(--r4);padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.media h3{margin:0 0 16px;font:600 13px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amarelo)}
+.mlinha{display:grid;grid-template-columns:minmax(90px,120px) 1fr 52px;align-items:center;gap:12px;margin:10px 0}
+.mlinha span{font:600 15px/1 var(--ui)}
+.mtrilho{height:22px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.mtrilho i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
+.mlinha output{font:700 22px/1 var(--titulo);text-align:right;font-variant-numeric:tabular-nums}
+.barras{display:grid;gap:10px}
+.barra{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.pilha{display:flex;height:34px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--borda-leve)}
+.pilha i{display:grid;place-items:center;font:700 15px/1 var(--titulo);color:#fff;font-style:normal}
+.pilha i.ed{color:var(--tinta)}
+.barra p{margin:0;font:400 14.5px/1.4 var(--ui);color:var(--tinta-2)}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 14px;font:500 13px/1 var(--ui);color:var(--tinta-3)}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.colunas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.coluna{border-radius:var(--r3);padding:18px;background:var(--opaca);box-shadow:var(--brilho),0 0 0 1px var(--borda-leve)}
+.coluna h3{margin:0 0 12px;font:700 26px/1 var(--titulo);text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline}
+.coluna h3 small{font:500 12px/1 var(--mono);color:var(--tinta-4)}
+.coluna ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.coluna li{padding:10px 12px;border-radius:var(--r2);background:var(--papel);font:400 15px/1.4 var(--ui)}
+.coluna.fica h3{color:var(--kongo)}
+.coluna.sai h3{color:var(--erro)}
+.coluna.entra h3 span{background:linear-gradient(transparent 56%,var(--amarelo) 56%,var(--amarelo) 94%,transparent 94%)}
+
+.lista{margin:0;padding:0;list-style:none;display:grid;gap:14px;max-width:760px}
+.lista li{position:relative;padding:18px 20px 18px 52px;border-radius:var(--r3);background:var(--opaca);box-shadow:var(--brilho),0 0 0 1px var(--borda-leve);font:400 17px/1.5 var(--ui);color:var(--tinta-2)}
+.lista li::before{content:'';position:absolute;left:22px;top:26px;width:10px;height:10px;border-radius:50%;background:var(--amarelo);box-shadow:0 0 0 1px var(--borda)}
+.lista li b{color:var(--tinta)}
+
+.fim{min-height:calc(100svh - 300px);display:grid;align-content:center}
+.fim h1{font-size:clamp(64px,14vw,180px)}
+
+/* barra do apresentador */
+.painel{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:8px;border-radius:22px;background:rgba(10,9,7,.92);color:#fff;box-shadow:0 20px 50px -12px rgba(60,50,20,.34);max-width:calc(100% - 24px)}
+.painel .botao{height:38px;background:rgba(255,255,255,.12);font-size:13px;padding:0 14px}
+.painel .botao.am{background:var(--amarelo);color:var(--tinta)}
+.painel .sep{width:1px;height:24px;background:rgba(255,255,255,.2)}
+.painel .cnt{font:600 12px/1 var(--mono);color:var(--amarelo);padding:0 6px;white-space:nowrap}
+.navlocal{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;gap:8px;z-index:40}
+.chave-box{max-width:420px;margin:24px auto;display:grid;gap:12px}
+[hidden]{display:none!important}
+
+@media (max-width:600px){
+  .topo{height:50px;padding-left:14px}.logo{height:18px}.pos{display:none}
+  .marco{grid-template-columns:86px 24px 1fr;gap:0 10px}.marco .quando{font-size:13px}
+  .marco .ponto::before{left:11px}.marco .ponto::after{left:4px}.marco.chave .ponto::after{left:1px}
+  .mlinha{grid-template-columns:84px 1fr 40px}
+  .painel{border-radius:16px}.painel .botao{height:34px;padding:0 10px;font-size:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 241.476269 83.984375" role="img" aria-label="Koko"><g transform="translate(-113.572040 -126.543329)"><path fill="currentColor" transform="translate(109.13454 209.168329)" d="M 37.96875 -81.265625 L 28.53125 -62.0625 C 27.15625 -59.4375 25.6875 -56.484375 24.65625 -54.21875 L 24.09375 -54.21875 C 24.328125 -56.71875 24.4375 -60.234375 24.4375 -62.859375 L 24.4375 -72.96875 L 24.546875 -81.265625 L 4.4375 -81.265625 L 4.546875 -72.96875 L 4.546875 -8.296875 L 4.4375 0 L 24.546875 0 L 24.4375 -8.296875 L 24.4375 -23.640625 L 29.09375 -32.5 L 39.21875 0 L 60.125 0 L 43.53125 -50.921875 L 59.21875 -81.265625 Z M 37.96875 -81.265625 "/><path fill="currentColor" transform="translate(166.645515 209.168329)" d="M 29.78125 1.359375 C 38.296875 1.359375 43.984375 -0.796875 47.84375 -4.09375 C 53.1875 -8.640625 55.8125 -16.03125 55.8125 -32.171875 L 55.8125 -49.09375 C 55.8125 -65.125 53.1875 -72.515625 47.84375 -77.171875 C 43.984375 -80.46875 38.296875 -82.625 29.78125 -82.625 C 21.140625 -82.625 15.578125 -80.46875 11.703125 -77.171875 C 6.359375 -72.515625 3.75 -65.125 3.75 -49.09375 L 3.75 -32.171875 C 3.75 -16.03125 6.359375 -8.640625 11.703125 -4.09375 C 15.578125 -0.796875 21.140625 1.359375 29.78125 1.359375 Z M 29.78125 -16.03125 C 23.875 -16.03125 23.875 -21.59375 23.875 -28.296875 L 23.875 -52.96875 C 23.875 -59.671875 23.875 -65.234375 29.78125 -65.234375 C 35.6875 -65.234375 35.6875 -59.671875 35.6875 -52.96875 L 35.6875 -28.296875 C 35.6875 -21.59375 35.6875 -16.03125 29.78125 -16.03125 Z M 29.78125 -16.03125 "/><path fill="currentColor" transform="translate(226.202477 209.168329)" d="M 37.96875 -81.265625 L 28.53125 -62.0625 C 27.15625 -59.4375 25.6875 -56.484375 24.65625 -54.21875 L 24.09375 -54.21875 C 24.328125 -56.71875 24.4375 -60.234375 24.4375 -62.859375 L 24.4375 -72.96875 L 24.546875 -81.265625 L 4.4375 -81.265625 L 4.546875 -72.96875 L 4.546875 -8.296875 L 4.4375 0 L 24.546875 0 L 24.4375 -8.296875 L 24.4375 -23.640625 L 29.09375 -32.5 L 39.21875 0 L 60.125 0 L 43.53125 -50.921875 L 59.21875 -81.265625 Z M 37.96875 -81.265625 "/><path fill="currentColor" transform="translate(283.713799 209.168329)" d="M 29.78125 1.359375 C 38.296875 1.359375 43.984375 -0.796875 47.84375 -4.09375 C 53.1875 -8.640625 55.8125 -16.03125 55.8125 -32.171875 L 55.8125 -49.09375 C 55.8125 -65.125 53.1875 -72.515625 47.84375 -77.171875 C 43.984375 -80.46875 38.296875 -82.625 29.78125 -82.625 C 21.140625 -82.625 15.578125 -80.46875 11.703125 -77.171875 C 6.359375 -72.515625 3.75 -65.125 3.75 -49.09375 L 3.75 -32.171875 C 3.75 -16.03125 6.359375 -8.640625 11.703125 -4.09375 C 15.578125 -0.796875 21.140625 1.359375 29.78125 1.359375 Z M 29.78125 -16.03125 C 23.875 -16.03125 23.875 -21.59375 23.875 -28.296875 L 23.875 -52.96875 C 23.875 -59.671875 23.875 -65.234375 29.78125 -65.234375 C 35.6875 -65.234375 35.6875 -59.671875 35.6875 -52.96875 L 35.6875 -28.296875 C 35.6875 -21.59375 35.6875 -16.03125 29.78125 -16.03125 Z M 29.78125 -16.03125 "/><path fill="currentColor" transform="translate(342.181121 152.31286)" d="M1.160156 -19.863281C1.160156 -16.59375 3.445312 -13.957031 7.03125 -13.957031C10.582031 -13.957031 12.867188 -16.59375 12.867188 -19.863281C12.867188 -23.097656 10.582031 -25.769531 7.03125 -25.769531C3.445312 -25.769531 1.160156 -23.097656 1.160156 -19.863281ZM2.214844 -19.863281C2.214844 -22.640625 4.113281 -24.925781 7.03125 -24.925781C9.914062 -24.925781 11.847656 -22.640625 11.847656 -19.863281C11.847656 -17.050781 9.914062 -14.800781 7.03125 -14.800781C4.113281 -14.800781 2.214844 -17.050781 2.214844 -19.863281ZM7.066406 -19.230469 8.402344 -16.066406H9.5625L8.121094 -19.40625C9.070312 -19.757812 9.421875 -20.53125 9.421875 -21.410156V-21.445312C9.421875 -22.675781 8.859375 -23.730469 6.785156 -23.730469H4.957031V-16.066406H6.117188V-19.230469ZM6.117188 -22.78125H6.714844C7.945312 -22.78125 8.296875 -22.21875 8.296875 -21.480469V-21.445312C8.296875 -20.671875 7.839844 -20.144531 6.855469 -20.144531H6.117188Z"/></g></svg>
+  <span class="fio" aria-hidden="true"></span>
+  <span class="nome">Content System 2027</span>
+  <span class="pos" id="pos">1 / 10</span>
+  <span class="status" id="status" title="conexão"></span>
+</header>
+
+<main id="palco">
+
+<!-- 1 · capa -->
+<section class="tela capa" data-t="0">
+  <p class="rotulo">Kickoff</p>
+  <h1>Content<br>System <span class="grifo">2027</span></h1>
+  <p class="abertura">Como a Koko vai se comunicar daqui pra frente, em todos os canais.</p>
+  <p class="data"><b>02/12/2026</b> Gabriel · Murilo · Hec · Isa · Nana · Lara · Victor</p>
+</section>
+
+<!-- 2 · o que é -->
+<section class="tela" data-t="1">
+  <div class="cab"><p class="rotulo">O pedido</p><h2>O que o Gabriel <span class="grifo">pediu</span></h2></div>
+  <p class="frase" style="max-width:26ch">Mais do que um feed novo: um Content System.</p>
+  <p class="texto" style="margin-top:22px">Como a Koko se comunica em todos os canais, com um visual que funcione tanto no feed quanto numa proposta comercial. É a parte do Brand System que materializa o rebranding pra fora.</p>
+</section>
+
+<!-- 3 · frentes -->
+<section class="tela" data-t="2">
+  <div class="cab"><p class="rotulo">Escopo</p><h2>Quatro <span class="grifo">frentes</span></h2></div>
+  <div class="grade">
+    <article class="caixa inv"><span class="n" style="color:var(--amarelo)">A</span><h3>Comunicação da Koko</h3><p>Estratégia multicanal, com narrativa e tom de voz. Cada canal com um objetivo e com quem consegue produzir de verdade.</p><div class="tags"><span class="tag" style="background:rgba(242,197,65,.2);color:#fff">Instagram</span><span class="tag" style="background:rgba(242,197,65,.2);color:#fff">TikTok</span><span class="tag" style="background:rgba(242,197,65,.2);color:#fff">YouTube</span><span class="tag" style="background:rgba(242,197,65,.2);color:#fff">LinkedIn</span></div></article>
+    <article class="caixa"><span class="n">B</span><h3>Perfis dos sócios</h3><p>O papel de cada um na comunicação, no tamanho que a rotina de cada um aguenta.</p><div class="tags"><span class="tag">Hec</span><span class="tag">Gabriel</span><span class="tag">Murilo</span></div></article>
+    <article class="caixa"><span class="n">C</span><h3>Rebranding visual</h3><p>Com a Lara. Um visual que tem lugar pra ser artístico e lugar pra ser corporativo e replicável.</p><div class="tags"><span class="tag">Feed</span><span class="tag">Proposta</span><span class="tag">Relatório</span><span class="tag">Blog</span></div></article>
+    <article class="caixa"><span class="n">D</span><h3>IA no processo</h3><p>Onde a inteligência artificial entra na produção de conteúdo da Koko.</p></article>
+  </div>
+</section>
+
+<!-- 4 · cronograma -->
+<section class="tela" data-t="3">
+  <div class="cab"><p class="rotulo">Cronograma</p><h2>Até <span class="grifo">14 de janeiro</span></h2></div>
+  <div class="linha">
+    <div class="marco chave"><div class="quando">02/12</div><div class="ponto"></div><div class="o"><b>Kickoff</b><span>Hoje: ambientação e escuta</span></div></div>
+    <div class="marco"><div class="quando">03 a 11/12</div><div class="ponto"></div><div class="o"><b>Escuta e diagnóstico</b><span>Entrevistas individuais com os sócios, auditoria dos canais, inventário visual</span></div></div>
+    <div class="marco"><div class="quando">14 a 18/12</div><div class="ponto"></div><div class="o"><b>Conceito</b><span>Objetivos, editorias, papel de cada canal e rotas visuais</span></div></div>
+    <div class="marco chave"><div class="quando">18/12</div><div class="ponto"></div><div class="o"><b>Checkpoint</b><span>Validação do conceito e escolha da rota visual</span></div></div>
+    <div class="marco"><div class="quando">21 a 23/12</div><div class="ponto"></div><div class="o"><b>Ajustes</b><span>O que sair do checkpoint</span></div></div>
+    <div class="marco pausa"><div class="quando">24/12 a 03/01</div><div class="ponto"></div><div class="o"><b>Recesso</b><span>A Koko inteira para</span></div></div>
+    <div class="marco"><div class="quando">04 a 12/01</div><div class="ponto"></div><div class="o"><b>Desenvolvimento</b><span>Estratégia completa, perfis dos sócios via ClickUp, aplicações visuais, piloto</span></div></div>
+    <div class="marco chave"><div class="quando">14/01</div><div class="ponto"></div><div class="o"><b>Apresentação final</b><span>Content System 2027</span></div></div>
+    <div class="marco"><div class="quando">18/01</div><div class="ponto"></div><div class="o"><b>Implantação</b><span>Templates na mão do time, primeiro post no modelo novo</span></div></div>
+  </div>
+</section>
+
+<!-- 5 · a pergunta -->
+<section class="tela" data-t="4">
+  <div class="cab"><p class="rotulo">Antes de tudo</p></div>
+  <div class="fatos">
+    <p class="fato"><b>Hoje</b>O perfil da Koko fala de agência, de educação e de tecnologia ao mesmo tempo.</p>
+    <p class="fato"><b>Educação</b>A Educação precisa vender curso.</p>
+    <p class="fato"><b>Agência</b>Tem cliente chegando na agência dizendo que quer algo parecido com o nosso feed.</p>
+  </div>
+  <h2 style="max-width:16ch">Para onde o nosso conteúdo <span class="grifo">aponta</span> em 2027?</h2>
+</section>
+
+<!-- 6 · rodada 1 -->
+<section class="tela rodada" data-t="5" data-r="r1">
+  <div class="rodada-cab"><p class="rotulo" style="margin:0">Rodada 1 · Uma frase</p><span class="pill" data-pill></span><span class="relogio" data-relogio hidden></span></div>
+  <p class="enunciado">Alguém cai no perfil da Koko pela primeira vez em 2027. Em uma frase: o que essa pessoa precisa sair entendendo?</p>
+  <div data-zona></div>
+</section>
+
+<!-- 7 · rodada 2 -->
+<section class="tela rodada" data-t="6" data-r="r2">
+  <div class="rodada-cab"><p class="rotulo" style="margin:0">Rodada 2 · 10 pontos</p><span class="pill" data-pill></span><span class="relogio" data-relogio hidden></span></div>
+  <p class="enunciado">Você tem 10 pontos. Distribua entre o que o conteúdo da Koko deve priorizar em 2027.</p>
+  <div data-zona></div>
+</section>
+
+<!-- 8 · rodada 3 -->
+<section class="tela rodada" data-t="7" data-r="r3">
+  <div class="rodada-cab"><p class="rotulo" style="margin:0">Rodada 3 · Fica, sai, entra</p><span class="pill" data-pill></span><span class="relogio" data-relogio hidden></span></div>
+  <p class="enunciado">Sobre a comunicação da Koko hoje.</p>
+  <div data-zona></div>
+</section>
+
+<!-- 9 · daqui pra frente -->
+<section class="tela" data-t="8">
+  <div class="cab"><p class="rotulo">Combinados</p><h2>Daqui pra <span class="grifo">frente</span></h2></div>
+  <ul class="lista">
+    <li><b>Entrevista individual de 45 min</b> com cada sócio, entre 07 e 10/12.</li>
+    <li>Pergunta da entrevista que vale já ir pensando: <b>quantas horas por semana você consegue dar de verdade</b> pra gravar, aparecer e aprovar conteúdo?</li>
+    <li><b>Tasks no ClickUp</b> com retorno em até 48h.</li>
+    <li><b>Quem aprova:</b> os sócios e a Isa, no checkpoint (18/12) e na entrega (14/01).</li>
+  </ul>
+</section>
+
+<!-- 10 · é isso? -->
+<section class="tela fim" data-t="9">
+  <h1>É <span class="grifo">isso?</span></h1>
+  <p class="abertura">A partir daqui, a fase de ideias fecha e a execução começa.</p>
+</section>
+
+</main>
+
+<div class="painel" id="painel" hidden></div>
+<div class="navlocal" id="navlocal" hidden>
+  <button class="botao b2 p" id="ant" aria-label="Tela anterior">←</button>
+  <button class="botao p" id="prox" aria-label="Próxima tela">→</button>
+</div>
+
+<script>
+{
+/* ======== CONFIG ======== */
+const API = ''; // URL /exec do Apps Script
+const TOTAL = 10;
+const EIXOS = [
+  {k:'agencia', nome:'Agência', sub:'atrair clientes', cor:'var(--kongo)', txt:'#fff'},
+  {k:'educacao', nome:'Educação', sub:'vender curso, trazer aluno', cor:'var(--kala)', txt:'var(--tinta)'},
+  {k:'tecnologia', nome:'Tecnologia', sub:'autoridade em IA e ferramentas', cor:'var(--kora)', txt:'#fff'}
+];
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+
+const online = API.startsWith('https://');
+const params = new URLSearchParams(location.search);
+let chave = params.get('apresentador') || ls.get('kk_chave') || '';
+const ehApresentador = params.has('apresentador') || !online;
+if (ehApresentador && chave) ls.set('kk_chave', chave);
+
+let aparelho = ls.get('kk_aparelho');
+if (!aparelho) { aparelho = Math.random().toString(36).slice(2) + Date.now().toString(36); ls.set('kk_aparelho', aparelho); }
+
+let estado = { tela: 0, rodadas: { r1:{aberta:false,revelada:false,n:0}, r2:{aberta:false,revelada:false,n:0}, r3:{aberta:false,revelada:false,n:0} }, timer: 0, agora: Date.now() };
+let desvio = 0;
+let rascunho = JSON.parse(ls.get('kk_rascunho') || '{}');
+const enviadas = JSON.parse(ls.get('kk_enviadas') || '{}');
+const assinatura = {};
+
+/* ======== telas ======== */
+function mostrar(t) {
+  $$('.tela').forEach(s => s.classList.toggle('ativa', +s.dataset.t === t));
+  $('#pos').textContent = (t + 1) + ' / ' + TOTAL;
+}
+
+/* ======== rodadas: formulários ======== */
+function formR1(r) {
+  const v = rascunho.r1?.frase || '';
+  return `<form class="form" data-form="r1">
+    <div><label class="l" for="r1frase">Sua frase</label>
+    <textarea id="r1frase" maxlength="280" rows="3" placeholder="Escreva aqui">${esc(v)}</textarea>
+    <div class="conta"><span id="r1n">${v.length}</span>/280</div></div>
+    ${rodape('r1')}</form>`;
+}
+function formR2() {
+  const v = rascunho.r2 || {agencia:0,educacao:0,tecnologia:0,porque:''};
+  return `<form class="form" data-form="r2"><div class="pontos">
+    ${EIXOS.map(e => `<div class="eixo"><div><b><span class="cor" style="background:${e.cor}"></span>${e.nome}</b><small>${e.sub}</small></div>
+      <div class="passo"><button type="button" data-menos="${e.k}" aria-label="Menos ${e.nome}">−</button><output id="r2_${e.k}">${v[e.k]||0}</output><button type="button" data-mais="${e.k}" aria-label="Mais ${e.nome}">+</button></div></div>`).join('')}
+    </div>
+    <p class="saldo" id="r2saldo"></p>
+    <div><label class="l" for="r2porque">Em uma linha: por quê?</label><input type="text" id="r2porque" maxlength="200" value="${esc(v.porque||'')}" placeholder="Escreva aqui"></div>
+    ${rodape('r2')}</form>`;
+}
+function formR3() {
+  const v = rascunho.r3 || {fica:'',sai:'',entra:''};
+  const campo = (k, t, d) => `<div><label class="l" for="r3${k}">${t}</label><textarea id="r3${k}" rows="4" placeholder="${d}">${esc(v[k]||'')}</textarea></div>`;
+  return `<form class="form" data-form="r3" style="max-width:none">
+    <p class="apoio">Até 3 itens em cada uma, um por linha.</p>
+    <div class="trio">${campo('fica','Fica · o que é sagrado e não pode se perder?','Um item por linha')}${campo('sai','Sai · o que não representa mais a Koko?','Um item por linha')}${campo('entra','Entra · o que está faltando?','Um item por linha')}</div>
+    ${rodape('r3')}</form>`;
+}
+function rodape(r) {
+  const ja = enviadas[r];
+  return `<div class="acoes"><button class="botao" type="submit">${ja ? 'Atualizar resposta' : 'Enviar'}</button>
+    <span class="aviso" data-aviso>${ja ? 'Resposta enviada. Dá pra mudar até a rodada fechar.' : ''}</span></div>
+    <p class="apoio">Anônimo: nenhum nome vai junto com a resposta.</p>`;
+}
+
+function valorDe(r, form) {
+  if (r === 'r1') return { frase: $('#r1frase', form).value.trim() };
+  if (r === 'r2') { const o = {}; EIXOS.forEach(e => o[e.k] = +$('#r2_' + e.k, form).value); o.porque = $('#r2porque', form).value.trim(); return o; }
+  const linhas = id => $(id, form).value.split('\n').map(s => s.trim()).filter(Boolean).slice(0, 3);
+  return { fica: linhas('#r3fica'), sai: linhas('#r3sai'), entra: linhas('#r3entra') };
+}
+function guardaRascunho(r, form) {
+  if (r === 'r3') rascunho.r3 = { fica: $('#r3fica', form).value, sai: $('#r3sai', form).value, entra: $('#r3entra', form).value };
+  else rascunho[r] = valorDe(r, form);
+  ls.set('kk_rascunho', JSON.stringify(rascunho));
+}
+function somaR2(form) { return EIXOS.reduce((s, e) => s + +$('#r2_' + e.k, form).value, 0); }
+function atualizaR2(form) {
+  const s = somaR2(form), resta = 10 - s;
+  EIXOS.forEach(e => { $(`[data-mais="${e.k}"]`, form).disabled = resta <= 0; $(`[data-menos="${e.k}"]`, form).disabled = +$('#r2_' + e.k, form).value <= 0; });
+  const el = $('#r2saldo', form);
+  el.textContent = resta === 0 ? 'Os 10 pontos foram distribuídos.' : `Faltam ${resta} ponto${resta > 1 ? 's' : ''}.`;
+  el.style.color = resta === 0 ? 'var(--kongo)' : 'var(--dourado-txt)';
+  $('button[type=submit]', form).disabled = resta !== 0;
+}
+
+function ligaForm(r, zona) {
+  const form = $('form', zona); if (!form) return;
+  form.addEventListener('input', () => {
+    guardaRascunho(r, form);
+    if (r === 'r1') $('#r1n', form).textContent = $('#r1frase', form).value.length;
+  });
+  if (r === 'r2') {
+    form.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-mais],[data-menos]'); if (!b) return;
+      const k = b.dataset.mais || b.dataset.menos, o = $('#r2_' + k, form);
+      o.value = o.textContent = Math.max(0, +o.value + (b.dataset.mais ? 1 : -1));
+      guardaRascunho(r, form); atualizaR2(form);
+    });
+    atualizaR2(form);
+  }
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const v = valorDe(r, form), aviso = $('[data-aviso]', form);
+    const vazio = r === 'r1' ? !v.frase : r === 'r3' ? !(v.fica.length + v.sai.length + v.entra.length) : somaR2(form) !== 10;
+    if (vazio) { aviso.className = 'aviso err'; aviso.textContent = 'Preencha antes de enviar.'; return; }
+    const bt = $('button[type=submit]', form); bt.disabled = true; aviso.className = 'aviso'; aviso.textContent = 'Enviando…';
+    const res = await chamar({ a: 'responder', r, c: aparelho, v });
+    bt.disabled = false;
+    if (res && res.ok) { enviadas[r] = 1; ls.set('kk_enviadas', JSON.stringify(enviadas)); bt.textContent = 'Atualizar resposta'; aviso.className = 'aviso'; aviso.textContent = 'Resposta enviada. Dá pra mudar até a rodada fechar.'; puxar(); }
+    else { aviso.className = 'aviso err'; aviso.textContent = res && res.erro === 'fechada' ? 'Essa rodada já fechou.' : 'Não foi. Tenta de novo.'; }
+  });
+}
+
+/* ======== rodadas: revelação ======== */
+function revelaR1(lista) {
+  if (!lista.length) return '<p class="apoio">Nenhuma resposta.</p>';
+  return `<div class="cartoes">${lista.map((x, i) => `<div class="cartao" style="animation-delay:${i * 70}ms">${esc(x.frase)}</div>`).join('')}</div>`;
+}
+function revelaR2(lista) {
+  if (!lista.length) return '<p class="apoio">Nenhuma resposta.</p>';
+  const media = {}; EIXOS.forEach(e => media[e.k] = lista.reduce((s, x) => s + (x[e.k] || 0), 0) / lista.length);
+  return `<div class="media"><h3>Média do grupo · ${lista.length} resposta${lista.length > 1 ? 's' : ''}</h3>
+      ${EIXOS.map(e => `<div class="mlinha"><span>${e.nome}</span><div class="mtrilho"><i style="width:${media[e.k] * 10}%;background:${e.cor}"></i></div><output>${media[e.k].toFixed(1).replace('.', ',')}</output></div>`).join('')}</div>
+    <div class="legenda">${EIXOS.map(e => `<span><i class="cor" style="background:${e.cor}"></i>${e.nome}</span>`).join('')}</div>
+    <div class="barras">${lista.map(x => `<div class="barra"><div class="pilha">${EIXOS.filter(e => x[e.k] > 0).map(e => `<i class="${e.k === 'educacao' ? 'ed' : ''}" style="width:${x[e.k] * 10}%;background:${e.cor}">${x[e.k]}</i>`).join('')}</div>${x.porque ? `<p>${esc(x.porque)}</p>` : ''}</div>`).join('')}</div>`;
+}
+function revelaR3(lista) {
+  if (!lista.length) return '<p class="apoio">Nenhuma resposta.</p>';
+  const col = (k, t) => { const itens = lista.flatMap(x => x[k] || []); return `<div class="coluna ${k}"><h3><span>${t}</span><small>${itens.length}</small></h3><ul>${itens.map(s => `<li>${esc(s)}</li>`).join('') || '<li class="apoio">nada</li>'}</ul></div>`; };
+  return `<div class="colunas">${col('fica', 'Fica')}${col('sai', 'Sai')}${col('entra', 'Entra')}</div>`;
+}
+
+function desenhaRodada(sec) {
+  const r = sec.dataset.r, st = estado.rodadas[r], zona = $('[data-zona]', sec), pill = $('[data-pill]', sec);
+  const modo = st.revelada ? 'revelada' : st.aberta ? 'aberta' : 'fechada';
+  pill.className = 'pill ' + (modo === 'fechada' ? '' : modo);
+  pill.innerHTML = `<span class="d"></span>${modo === 'aberta' ? 'Aberta' : modo === 'revelada' ? 'Revelada' : 'Fechada'} · ${st.n} resposta${st.n === 1 ? '' : 's'}`;
+  const sig = modo + (modo === 'revelada' ? JSON.stringify(st.respostas) : '');
+  if (assinatura[r] === sig) return;
+  if (modo === 'aberta' && assinatura[r]?.startsWith('aberta')) return;
+  assinatura[r] = sig;
+  if (modo === 'revelada') zona.innerHTML = ({ r1: revelaR1, r2: revelaR2, r3: revelaR3 })[r](st.respostas || []);
+  else if (modo === 'aberta') { zona.innerHTML = ({ r1: formR1, r2: formR2, r3: formR3 })[r](); ligaForm(r, zona); }
+  else zona.innerHTML = `<div class="espera">${st.n ? 'Rodada fechada. Aguardando a revelação.' : 'A rodada abre já já. Fica nessa tela.'}</div>`;
+}
+
+function relogios() {
+  const fim = estado.timer, agora = Date.now() + desvio;
+  $$('[data-relogio]').forEach(el => {
+    if (!fim) { el.hidden = true; return; }
+    const s = Math.max(0, Math.round((fim - agora) / 1000));
+    el.hidden = false; el.classList.toggle('fim', s === 0);
+    el.textContent = s === 0 ? 'Tempo!' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  });
+}
+
+function render() {
+  mostrar(estado.tela);
+  $$('.rodada').forEach(desenhaRodada);
+  relogios();
+  if (ehApresentador) painel();
+}
+
+/* ======== rede ======== */
+async function chamar(corpo) {
+  if (!online) return local(corpo);
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corpo) });
+    const j = await r.json(); if (j && j.tela !== undefined) aplicar(j); return j;
+  } catch (e) { return null; }
+}
+async function puxar() {
+  if (!online) return;
+  try {
+    const r = await fetch(API + '?a=estado&_=' + Date.now());
+    aplicar(await r.json());
+    $('#status').classList.add('on');
+  } catch (e) { $('#status').classList.remove('on'); }
+}
+function aplicar(j) { if (!j || j.tela === undefined) return; desvio = j.agora - Date.now(); estado = j; render(); }
+
+/* modo ensaio (sem API): tudo local, neste aparelho */
+const memo = { r1: {}, r2: {}, r3: {} };
+function local(c) {
+  if (c.a === 'responder') { if (!estado.rodadas[c.r].aberta) return { erro: 'fechada' }; memo[c.r][c.c] = c.v; estado.rodadas[c.r].n = Object.keys(memo[c.r]).length; render(); return { ok: true }; }
+  const st = estado.rodadas[c.r];
+  if (c.o === 'tela') estado.tela = c.v;
+  if (c.o === 'abrir') { st.aberta = true; st.revelada = false; }
+  if (c.o === 'fechar') st.aberta = false;
+  if (c.o === 'revelar') { st.aberta = false; st.revelada = true; st.respostas = Object.values(memo[c.r]); }
+  if (c.o === 'esconder') st.revelada = false;
+  if (c.o === 'timer') estado.timer = c.v ? Date.now() + c.v * 1000 : 0;
+  if (c.o === 'zerar') { memo[c.r] = {}; st.n = 0; st.revelada = false; st.respostas = []; }
+  estado.agora = Date.now(); render(); return estado;
+}
+
+/* ======== apresentador ======== */
+const ctrl = (o, extra = {}) => chamar({ a: 'controlar', k: chave, o, ...extra });
+function ir(t) { t = Math.max(0, Math.min(TOTAL - 1, t)); estado.tela = t; render(); ctrl('tela', { v: t }); }
+function painel() {
+  const p = $('#painel'); p.hidden = false;
+  const sec = $(`.tela[data-t="${estado.tela}"]`), r = sec?.dataset.r, st = r && estado.rodadas[r];
+  let h = `<button class="botao" data-ir="-1" aria-label="Anterior">←</button><span class="cnt">${estado.tela + 1}/${TOTAL}</span><button class="botao" data-ir="1" aria-label="Próxima">→</button>`;
+  if (st) {
+    h += `<span class="sep"></span><span class="cnt">${st.n} resp.</span>`;
+    if (!st.aberta && !st.revelada) h += `<button class="botao am" data-o="abrir">Abrir rodada</button>`;
+    if (st.aberta) h += `<button class="botao" data-tm="120">2 min</button><button class="botao" data-tm="180">3 min</button><button class="botao am" data-o="revelar">Fechar e revelar</button>`;
+    if (!st.aberta && !st.revelada && st.n) h += `<button class="botao" data-o="revelar">Revelar</button>`;
+    if (st.revelada) h += `<button class="botao" data-o="esconder">Esconder</button><button class="botao" data-o="abrir">Reabrir</button>`;
+    if (st.n) h += `<button class="botao" data-o="zerar">Zerar</button>`;
+  }
+  if (estado.timer) h += `<button class="botao" data-tm="0">Parar relógio</button>`;
+  p.innerHTML = h;
+}
+$('#painel').addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const r = $(`.tela[data-t="${estado.tela}"]`)?.dataset.r;
+  if (b.dataset.ir) ir(estado.tela + +b.dataset.ir);
+  if (b.dataset.tm !== undefined) ctrl('timer', { v: +b.dataset.tm });
+  if (b.dataset.o) {
+    if (b.dataset.o === 'zerar' && !b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Confirmar zerar'; return; }
+    if (b.dataset.o === 'revelar' || b.dataset.o === 'fechar') ctrl('timer', { v: 0 });
+    ctrl(b.dataset.o, { r });
+  }
+});
+document.addEventListener('keydown', ev => {
+  if (ev.target.closest('textarea,input')) return;
+  if (ehApresentador || !online) {
+    if (ev.key === 'ArrowRight' || ev.key === 'PageDown') ehApresentador ? ir(estado.tela + 1) : (estado.tela = Math.min(TOTAL - 1, estado.tela + 1), render());
+    if (ev.key === 'ArrowLeft' || ev.key === 'PageUp') ehApresentador ? ir(estado.tela - 1) : (estado.tela = Math.max(0, estado.tela - 1), render());
+  }
+});
+
+/* sem API e sem apresentador: navegação livre pra ensaio */
+if (!online && !ehApresentador) {
+  $('#navlocal').hidden = false;
+  $('#ant').onclick = () => { estado.tela = Math.max(0, estado.tela - 1); render(); };
+  $('#prox').onclick = () => { estado.tela = Math.min(TOTAL - 1, estado.tela + 1); render(); };
+}
+
+render();
+if (online) { puxar(); setInterval(puxar, 2000); }
+setInterval(relogios, 500);
+}
+</script>
+</body>
+</html>
